@@ -1,0 +1,35 @@
+.paylink{margin-top:22px}
+.transactions{max-width:1080px;min-height:65vh}
+.transactions h1{margin:10px 0 36px}
+.transactions h2{font-size:32px}
+.transactions p{font-size:15px;color:#655d51;line-height:1.55}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.payment{display:block;font-size:16px}
+.payment fieldset{margin-bottom:26px}
+.payment legend{font:26px Georgia,serif;margin-bottom:6px}
+.payment label{display:flex;align-items:center;padding:16px 13px;border:1px solid #d6cfc4;gap:12px;cursor:pointer;margin-top:10px}
+.payment input{accent-color:#363229;width:18px;height:18px;margin:0}
+.payment label:has(:checked){background:#f2eee6;border-color:#665a44}
+.payment .cta{max-width:none}
+.receipt{background:#edeae3;padding:clamp(18px,3vw,36px)}
+.receipt h2{margin-bottom:18px}
+.summaryline,.historyline,.sum{display:grid;align-items:center;gap:16px;border-top:1px solid #d3ccbf;padding:17px 0;overflow-wrap:anywhere}
+.historyline{grid-template-columns:1fr 1fr 1fr auto;padding:22px 0}
+.historyline:hover{background:#f2eee6}
+.historyline p,.sum p,.summaryline p{font-size:14px;margin:5px 0 0}
+.summaryline{grid-template-columns:58px 1fr auto}
+.summaryline img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.sum{grid-template-columns:1fr auto}
+.sum:last-child{padding-bottom:0;font-size:18px}
+.progress{padding:0;margin:28px 0;list-style:none}
+.progress li{padding-left:34px;position:relative;color:#797165;line-height:1.4}
+.progress li:not(:last-child){padding-bottom:30px}
+.progress li:before{content:"";position:absolute;left:2px;top:3px;width:12px;height:12px;border-radius:100%;border:1px solid #aba293}
+.progress li:not(:last-child):after{content:"";position:absolute;left:8px;top:17px;bottom:-3px;border-left:1px solid #c5bfb2}
+.progress li.complete{color:#293f32}
+.progress .complete:before{background:#293f32;border-color:#293f32}
+.progress li[aria-current]{font-weight:bold}
+.progress li[aria-current]:before{box-shadow:0 0 0 4px #dbe4d9}
+.transactions .failed{padding:14px;background:#fae7dc;color:#853619}
+@media(max-width:1190px){header{display:grid;grid-template-columns:1fr 1fr;height:auto;padding:18px 4vw;gap:14px}.brand{position:static;grid-row:1;grid-column:1/-1;text-align:center;transform:none}.tools{display:contents}nav{justify-content:flex-start}#prefs{justify-content:flex-end}.member{grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:14px}}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:27px}.payment{grid-row:2}.historyline{grid-template-columns:1fr auto}.historyline span:nth-child(even){text-align:right}.transactions h1{font-size:36px}.member{gap:12px}.member,.logout button{font-size:13px}.baglink{padding-left:10px}}

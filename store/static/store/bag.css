@@ -1,0 +1,55 @@
+header{border-bottom:1px solid #dedbd4}
+.tools,.row,.quantity,.cta{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.baglink{white-space:nowrap;padding-left:16px;border-left:1px solid #cec9c0}
+.product-link{display:block}
+.product-link:hover h3,.back:hover,.baglink:hover,.line h3:hover{text-decoration:underline;text-underline-offset:4px}
+.wrap{width:min(92vw,1250px);margin:auto;padding:30px 0 70px}
+.back{display:inline-block;margin-bottom:24px;color:#635b50}
+.product{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7vw}
+.portrait{display:block;width:100%;height:clamp(450px,49vw,740px);object-fit:cover;object-position:50% 38%}
+.purchase{max-width:465px;min-width:0}
+.wrap h1{font-size:clamp(40px,4.3vw,68px);line-height:1.08;letter-spacing:-.04em;margin:18px 0 14px;overflow-wrap:anywhere}
+.price{font-size:23px;margin:0 0 30px}
+.order{border-top:1px solid #dcd6cb;padding-top:26px;display:block;font-size:15px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:14px}
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sizes label{position:relative}.sizes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.sizes span{display:block;text-align:center;font-size:14px;padding:13px 0;border:1px solid #cbc4b7}
+.sizes label:hover span{border-color:#29251f}.sizes input:focus-visible+span{outline:2px solid #946b3d;outline-offset:2px}
+.sizes input:checked+span{background:#302c25;color:white;border-color:#302c25}
+.quantity{margin:24px 0}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+.stepper{display:inline-flex;align-items:center;border:1px solid #cfc9bf;font-size:15px}
+.stepper button{font-size:20px;width:38px;height:40px}
+.stepper button:enabled:hover{background:#ece9e3}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper input,.stepper span{text-align:center;width:36px;background:none;border:none;font:inherit;appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.cta{width:100%;background:#29251f;color:white;max-width:465px;padding:17px 23px;font-size:16px}
+.cta:hover{background:#514636}.cta span{font-size:22px}
+.more{margin-top:64px}.related{grid-template-columns:repeat(3,minmax(0,1fr))}
+.basket{min-height:64vh}.basket h1{margin:10px 0 36px}
+.basketgrid{display:grid;grid-template-columns:1.8fr 1fr;align-items:start;gap:5vw}
+.line{display:grid;grid-template-columns:116px 1fr;gap:24px;padding:22px 0;border-top:1px solid #dcd6cb}
+.line:last-child{border-bottom:1px solid #dcd6cb}
+.line img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.line h3{font-size:23px;overflow-wrap:anywhere}
+.line p,.basket aside p{color:#675e50;line-height:1.55;font-size:14px}
+.line form{margin-top:20px}
+.remove{padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+.basket aside{background:#edeae3;padding:28px}.basket aside h2{font-size:32px}
+.basket aside .row{border-top:1px solid #cec7ba;margin:20px 0;padding-top:18px}
+.basket aside p{margin:0}.notice{padding:15px;text-align:center;background:#f0e3cf;margin:0}
+.details h3{overflow-wrap:anywhere}
+@media(max-width:850px){
+header{display:grid;height:auto;grid-template-columns:auto 1fr;gap:12px;padding:16px 4vw}
+.brand{position:static;transform:none;grid-row:1;grid-column:1/-1;text-align:center;font-size:27px}
+.tools{justify-content:flex-end;gap:10px}nav,#prefs{gap:8px}.baglink{padding-left:10px}header,.tools select{font-size:13px}
+.wrap{padding:21px 0 42px}.product,.basketgrid{grid-template-columns:1fr;gap:24px}
+.portrait{height:auto;aspect-ratio:4/5;max-height:65vh}
+.purchase{max-width:none}.order .cta{max-width:none}.line{grid-template-columns:24% 1fr;gap:14px}
+.line h3{font-size:19px}.line .row{align-items:flex-start;gap:6px;flex-wrap:wrap}
+.line form{margin-top:12px}.stepper button{width:34px}.stepper span{width:27px}
+.related{grid-template-columns:repeat(2,minmax(0,1fr))}.more{margin-top:40px}
+}
+@media(max-width:365px){.tools{gap:3px}.baglink{padding-left:4px}nav,#prefs{gap:4px}header,.tools select{font-size:12px}.line form{flex-wrap:wrap}}

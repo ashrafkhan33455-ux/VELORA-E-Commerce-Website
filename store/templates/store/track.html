@@ -1,0 +1,25 @@
+{% extends "store/base.html" %}
+{% block title %}{{ info.record }}{% endblock %}
+{% block content %}
+<div class="wrap transactions">
+<a class="back" href="{% url 'orders' %}?{{ query }}">← &nbsp; {% if zh %}我的订单{% else %}Your orders{% endif %}</a>
+<h1>{% if zh %}订单{% else %}Order{% endif %} {{ info.record }}</h1>
+<div class="split">
+<section>
+<h2>{{ info.stage }}</h2>
+<ol class="progress">
+{% for name in info.steps %}<li {% if forloop.counter0 <= info.index %}class="complete"{% endif %} {% if forloop.counter0 == info.index %}aria-current="step"{% endif %}>{{ name }}</li>{% endfor %}
+</ol>
+<p>{% if zh %}上次更新{% else %}Last updated{% endif %} {{ info.record.updated|date:"Y-m-d H:i" }} UTC</p>
+<p>{% if zh %}模拟物流信息由店铺管理员更新。{% else %}The store admin updates this demo delivery status.{% endif %}</p>
+</section>
+<aside class="receipt">
+<h2>{% if zh %}订单明细{% else %}Order summary{% endif %}</h2>
+<p>{{ info.destination }} · {% if zh %}模拟支付成功{% else %}Simulated payment approved{% endif %}</p>
+{% for line in info.items %}
+<div class="sum"><div>{{ line.name }}<p>{{ line.size }} &nbsp; × {{ line.quantity }}</p></div><span>{{ line.amount }}</span></div>
+{% endfor %}
+<div class="sum"><strong>{% if zh %}总计{% else %}Total{% endif %}</strong><strong>{{ info.record.currency }} {{ info.total }}</strong></div>
+</aside>
+</div></div>
+{% endblock %}

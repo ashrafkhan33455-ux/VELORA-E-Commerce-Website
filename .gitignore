@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+media/
+
+*.sqlite3*
+.local-key
+.env.*
+.vscode/
+*.log
+VeloraStep*.py

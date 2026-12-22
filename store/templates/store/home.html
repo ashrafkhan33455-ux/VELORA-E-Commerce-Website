@@ -1,0 +1,81 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block content %}
+{% if not searching %}
+<section class="campaign" aria-label="{% if zh %}本季精选{% else %}Seasonal highlights{% endif %}">
+<div aria-live="polite">
+<div class="spread winter">
+<img fetchpriority="high" src="{% static 'store/hero17.jpg' %}" alt="">
+<div class="copy">
+<div class="kicker">{% if zh %}冬季系列{% else %}Winter collection{% endif %} &nbsp; 26 / 27</div>
+<h1>{% if zh %}冬日精选{% else %}The <i>Winter</i> Edit{% endif %}</h1>
+<div class="actions"><a href="/?{{ query }}&amp;group=women">{% if zh %}选购女装{% else %}Shop women{% endif %}</a>
+<a href="/?{{ query }}&amp;group=men">{% if zh %}选购男装{% else %}Shop men{% endif %}</a></div>
+</div></div>
+<div class="spread night" hidden>
+<img src="{% static 'store/hero24.jpg' %}" alt="">
+<div class="copy"><div class="kicker">{% if zh %}臻选系列{% else %}Premium collection{% endif %}</div>
+<h1>{% if zh %}夜幕降临{% else %}After <i>Dark</i>{% endif %}</h1>
+<div class="actions"><a href="/?{{ query }}&amp;style=Premium">{% if zh %}探索臻选{% else %}Shop premium{% endif %}</a></div>
+</div></div>
+<div class="spread street" hidden>
+<img src="{% static 'store/hero20.jpg' %}" alt="">
+<div class="copy"><div class="kicker">{% if zh %}街头系列{% else %}Streetwear collection{% endif %}</div>
+<h1>{% if zh %}都市色彩{% else %}City in <i>Color</i>{% endif %}</h1>
+<div class="actions"><a href="/?{{ query }}&amp;style=Streetwear">{% if zh %}探索街头{% else %}Shop streetwear{% endif %}</a></div>
+</div></div></div>
+<div class="switch" hidden>
+<button aria-label="{% if zh %}上一张{% else %}Previous slide{% endif %}" data-step="-1">←</button>
+<span>01</span><b></b>03
+<button aria-label="{% if zh %}下一张{% else %}Next slide{% endif %}" data-step="1">→</button>
+</div></section>
+<section id="edits">
+<div class="edithead"><h2>{% if zh %}按系列选购{% else %}Shop by collection{% endif %}</h2>
+<a href="#collection">{% if zh %}全部商品{% else %}Shop all{% endif %} &nbsp; <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" style="vertical-align:middle"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a></div>
+<div class="edits">
+{% for key, label in styles.items %}
+<a class="tile {{ key }}" href="/?{{ query }}&amp;style={{ key }}"><span>{{ label }}</span><b aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" style="vertical-align:middle"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></b></a>
+{% endfor %}
+</div></section>
+{% endif %}
+<section id="collection">
+{% if filters.style %}{% for key, label in styles.items %}{% if key == filters.style %}
+<div class="banner {{ key }}"><span>{{ label }}</span></div>
+{% endif %}{% endfor %}{% endif %}
+<div class="collection-heading">
+<h2>{% if filters.q %}{% if zh %}搜索结果{% else %}Search results{% endif %}{% elif filters.group == "women" %}{% if zh %}女装{% else %}Women{% endif %}{% elif filters.group == "men" %}{% if zh %}男装{% else %}Men{% endif %}{% elif zh %}全部商品{% else %}All pieces{% endif %}</h2>
+<span>{% if zh %}共 {{ products|length }} 件{% else %}{{ products|length }} item{{ products|length|pluralize }}{% endif %}</span>
+</div>
+<form class="discovery" method="get" action="/#collection" role="search">
+<input type="hidden" name="lang" value="{{ zh|yesno:'zh,en' }}">
+<input type="hidden" name="currency" value="{{ yuan|yesno:'CNY,USD' }}">
+<div class="searchbox">
+<input type="search" id="search" name="q" maxlength="100" value="{{ filters.q }}" aria-label="Search / 搜索" {% if request.GET.find == "1" %}autofocus{% endif %} placeholder="{% if zh %}搜索商品或系列{% else %}Search products or collections{% endif %}">
+<button type="submit">{% if zh %}搜索{% else %}Search{% endif %}</button>
+</div>
+<div class="filterrow">
+<select id="audience" name="group" aria-label="Department / 类别">
+<option value="">{% if zh %}全部{% else %}All clothing{% endif %}</option>
+<option value="women" {% if filters.group == "women" %}selected{% endif %}>{% if zh %}女装{% else %}Women{% endif %}</option>
+<option value="men" {% if filters.group == "men" %}selected{% endif %}>{% if zh %}男装{% else %}Men{% endif %}</option>
+</select>
+<select id="style" name="style" aria-label="Collection / 系列">
+<option value="">{% if zh %}所有风格{% else %}All styles{% endif %}</option>
+{% for key, value in styles.items %}<option value="{{ key }}" {% if filters.style == key %}selected{% endif %}>{{ value }}</option>{% endfor %}
+</select>
+<select id="sort" name="sort" aria-label="Sort by price / 价格排序">
+<option value="">{% if zh %}默认排序{% else %}Featured{% endif %}</option>
+<option value="low" {% if filters.sort == "low" %}selected{% endif %}>{% if zh %}价格从低到高{% else %}Price: low to high{% endif %}</option>
+<option value="high" {% if filters.sort == "high" %}selected{% endif %}>{% if zh %}价格从高到低{% else %}Price: high to low{% endif %}</option>
+</select>
+</div>
+</form>
+{% if suffix %}<div class="clearrow"><a href="/?{{ query }}#collection">{% if zh %}清除所有筛选{% else %}Clear all{% endif %} ×</a></div>{% endif %}
+{% if not products %}<p id="empty">{% if zh %}没有符合条件的商品。请更换关键词或清除筛选条件。{% else %}No matches. Try a different search or clear the filters.{% endif %}</p>{% endif %}
+<div class="catalog">
+{% for item in products %}
+{% include "store/card.html" %}
+{% endfor %}
+</div>
+</section>
+{% endblock %}

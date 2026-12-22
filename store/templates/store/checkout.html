@@ -1,0 +1,37 @@
+{% extends "store/base.html" %}
+{% block title %}{% if zh %}结账{% else %}Checkout{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap transactions">
+<a href="{% url 'cart' %}?{{ query }}" class="back">← &nbsp; {% if zh %}修改购物车{% else %}Edit cart{% endif %}</a>
+<h1>{% if zh %}结账{% else %}Checkout{% endif %}</h1>
+{% if error %}<p class="failed" role="alert">{{ error }}</p>{% endif %}
+<div class="split">
+<form method="post" class="payment">
+{% csrf_token %}
+<input type="hidden" name="key" value="{{ key }}">
+<fieldset>
+<legend>{% if zh %}模拟收货地址{% else %}Demo delivery address{% endif %}</legend>
+<label><input type="radio" name="destination" value="city" {% if place != 'campus' %}checked{% endif %}> {% if zh %}市区公寓{% else %}City apartment{% endif %}</label>
+<label><input type="radio" name="destination" value="campus" {% if place == 'campus' %}checked{% endif %}> {% if zh %}校园宿舍{% else %}Campus residence{% endif %}</label>
+</fieldset>
+<fieldset>
+<legend>{% if zh %}模拟支付{% else %}Simulated payment{% endif %}</legend>
+<p>{% if zh %}此演示不会扣款或发货。{% else %}This demo won’t charge you or ship any items.{% endif %}</p>
+<label><input type="radio" name="payment" value="approve" checked> {% if zh %}模拟付款成功{% else %}Approve payment{% endif %}</label>
+<label><input type="radio" name="payment" value="decline"> {% if zh %}模拟付款失败{% else %}Decline payment{% endif %}</label>
+</fieldset>
+<button type="submit" class="cta">{% if zh %}提交模拟订单{% else %}Place demo order{% endif %}<span>→</span></button>
+</form>
+<aside class="receipt">
+<h2>{% if zh %}订单明细{% else %}Order summary{% endif %}</h2>
+{% for line in lines %}
+<div class="summaryline">
+<img src="{{ line.photo }}" alt="">
+<div>{{ line.name }}<p>{{ line.size }} &nbsp; × {{ line.quantity }}</p></div>
+<span>{{ line.line_total }}</span></div>
+{% endfor %}
+<div class="sum"><strong>{% if zh %}总计{% else %}Total{% endif %}</strong><strong>{{ yuan|yesno:"CNY,USD" }} {{ total }}</strong></div>
+</aside>
+</div>
+</div>
+{% endblock %}

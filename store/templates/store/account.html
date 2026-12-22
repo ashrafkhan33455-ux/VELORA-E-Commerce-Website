@@ -1,0 +1,33 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block title %}{% if register %}{% if zh %}创建账户{% else %}Create account{% endif %}{% else %}{% if zh %}登录{% else %}Sign in{% endif %}{% endif %}{% endblock %}
+{% block content %}
+<section class="auth">
+<img src="{% static 'store/21.jpg' %}" alt="">
+<div class="authpanel">
+<small>{% if zh %}VELORA 会员{% else %}VELORA membership{% endif %}</small>
+<h1>{% if register %}{% if zh %}创建账户{% else %}Create account{% endif %}{% else %}{% if zh %}欢迎回来{% else %}Welcome back{% endif %}{% endif %}</h1>
+<p>{% if zh %}登录后可在不同设备上查看心愿单。{% else %}Keep your wishlist with you across devices.{% endif %}</p>
+<form method="post" class="authform">
+{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}
+<div>
+{{ field.label_tag }}
+{{ field }}
+{{ field.errors }}
+{% if field.name == 'password1' %}
+<p class="hint">{% if zh %}至少 8 个字符。请避免使用常见密码、纯数字或与用户名相似的密码。{% else %}Use 8 or more characters. Avoid common passwords, numbers alone and passwords similar to your username.{% endif %}</p>
+{% endif %}
+</div>
+{% endfor %}
+<button class="cta" type="submit">{% if register %}{% if zh %}创建账户{% else %}Create account{% endif %}{% else %}{% if zh %}登录{% else %}Sign in{% endif %}{% endif %}<span>→</span></button>
+</form>
+{% if register %}
+<p>{% if zh %}已有账户？{% else %}Already a member?{% endif %} <a href="{% url 'login' %}?{{ query }}{% if return_item %}&amp;item={{ return_item }}{% endif %}">{% if zh %}登录{% else %}Sign in{% endif %}</a></p>
+{% else %}
+<p>{% if zh %}新用户？{% else %}New to VELORA?{% endif %} <a href="{% url 'register' %}?{{ query }}{% if return_item %}&amp;item={{ return_item }}{% endif %}">{% if zh %}创建账户{% else %}Create account{% endif %}</a></p>
+{% endif %}
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+<article data-group="{{ item.audience }}" data-style="{{ item.style }}">
+<a class="product-link" href="{% url 'detail' item.id %}?{{ query }}{{ suffix }}">
+<div class="frame"><img loading="lazy" src="{{ item.photo }}" alt="{{ item.name }}"></div>
+<small>{{ item.label }}</small>
+<div class="details"><h3>{{ item.name }}</h3><span>{{ item.price }}</span></div>
+</a></article>

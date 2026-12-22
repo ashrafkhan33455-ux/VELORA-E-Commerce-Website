@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{% if zh %}zh-Hans{% else %}en{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA · {% block title %}{% if zh %}冬季精选{% else %}The Winter Edit{% endif %}{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'store/shop.css' %}">
+<link rel="stylesheet" href="{% static 'store/bag.css' %}">
+<link rel="stylesheet" href="{% static 'store/accounts.css' %}">
+<link rel="stylesheet" href="{% static 'store/orders.css' %}">
+<link rel="stylesheet" href="{% static 'store/discovery.css' %}">
+<link rel="stylesheet" href="{% static 'store/editorial.css' %}">
+</head>
+<body>
+<header class="mast">
+<nav>
+<a href="/?{{ query }}&amp;group=women#collection" data-group="women">{% if zh %}女装{% else %}Women{% endif %}</a>
+<a href="/?{{ query }}&amp;group=men#collection" data-group="men">{% if zh %}男装{% else %}Men{% endif %}</a>
+<a href="/?{{ query }}#edits">{% if zh %}系列{% else %}Collections{% endif %}</a>
+</nav>
+<a class="brand" href="{% url 'home' %}?lang={{ zh|yesno:'zh,en' }}&amp;currency={{ yuan|yesno:'CNY,USD' }}">VELORA</a>
+<div class="tools"><form id="prefs" method="get">
+<select aria-label="Language / 语言" name="lang">
+<option value="en">EN</option><option value="zh" {% if zh %}selected{% endif %}>中文</option>
+</select>
+<select aria-label="Currency / 货币" name="currency">
+<option value="USD">USD</option><option value="CNY" {% if yuan %}selected{% endif %}>CNY</option>
+</select>
+{% if return_item %}<input type="hidden" name="item" value="{{ return_item }}">{% endif %}
+<noscript><button>OK</button></noscript>
+</form>
+<div class="member">
+<a class="findlink" href="/?{{ query }}&amp;find=1#collection" aria-label="{% if zh %}搜索{% else %}Search{% endif %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg></a>
+<details class="account"><summary aria-label="{% if zh %}账户和订单{% else %}Account and orders{% endif %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg></summary>
+<div class="menu">
+<a href="{% url 'orders' %}?{{ query }}">{% if zh %}我的订单{% else %}My orders{% endif %}</a>
+{% if user.is_authenticated %}
+<form class="logout" action="{% url 'logout' %}?{{ query }}" method="post">
+{% csrf_token %}<button type="submit">{% if zh %}退出{% else %}Sign out{% endif %}</button>
+</form>
+{% else %}
+<a href="{% url 'login' %}?{{ query }}{% if item.id %}&amp;item={{ item.id }}{% endif %}">{% if zh %}登录{% else %}Sign in{% endif %}</a>
+{% endif %}
+</div></details>
+<a href="{% url 'wishlist' %}?{{ query }}" aria-label="{% if zh %}心愿单{% else %}Wishlist{% endif %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3.5 12C-1 6 6 0 12 6.8 18 0 25 6 20.5 12Z"/></svg></a>
+<a class="baglink" href="{% url 'cart' %}?{{ query }}" aria-label="{% if zh %}购物车{% else %}Cart{% endif %} ({{ count }})"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM9 9V6a3 3 0 1 1 6 0v3"/></svg><span>{{ count }}</span></a></div>
+</div>
+</header>
+<main>
+{% for message in messages %}{% if message.extra_tags == "bag" %}<p class="notice" role="status">{{ message }}</p>{% endif %}{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>VELORA &nbsp; / &nbsp; {% if zh %}样品展示 · 价格仅供演示{% else %}Sample collection · Demo prices{% endif %}</footer>
+<script src="{% static 'store/discovery.js' %}"></script>
+<script src="{% static 'store/editorial.js' %}"></script>
+</body></html>

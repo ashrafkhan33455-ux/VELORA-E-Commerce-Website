@@ -1,0 +1,19 @@
+{% extends "store/base.html" %}
+{% block title %}{% if zh %}订单{% else %}Orders{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap transactions">
+<a href="/?{{ query }}#collection" class="back">← &nbsp; {% if zh %}继续购物{% else %}Continue shopping{% endif %}</a>
+<h1>{% if zh %}我的订单{% else %}Your orders{% endif %}</h1>
+{% for info in orders %}
+<a class="historyline" href="{% url 'track' info.record.pk %}?{{ query }}">
+<div><h3>{{ info.record }}</h3><p>{{ info.record.created|date:"Y-m-d" }}</p></div>
+<span>{{ info.stage }}</span>
+<span>{{ info.record.currency }} {{ info.total }}</span>
+<span>{% if zh %}查看进度{% else %}Track order{% endif %} →</span>
+</a>
+{% empty %}
+<p>{% if zh %}暂无订单。{% else %}You haven’t placed an order yet.{% endif %}</p>
+<a class="cta" href="/?{{ query }}#collection">{% if zh %}浏览系列{% else %}Explore the collection{% endif %} <span>→</span></a>
+{% endfor %}
+</div>
+{% endblock %}

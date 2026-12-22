@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+{% block title %}{% if zh %}购物车{% else %}Your cart{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap basket">
+<a class="back" href="/?{{ query }}#collection">← &nbsp; {% if zh %}继续购物{% else %}Continue shopping{% endif %}</a>
+<h1>{% if zh %}购物车{% else %}Your cart{% endif %}</h1>
+{% if lines %}
+<div class="basketgrid"><section>
+{% for line in lines %}
+<div class="line">
+<a href="{% url 'detail' line.id %}?{{ query }}"><img src="{{ line.photo }}" alt="{{ line.name }}"></a>
+<div><div class="row"><h3><a href="{% url 'detail' line.id %}?{{ query }}">{{ line.name }}</a></h3><strong>{{ line.line_total }}</strong></div>
+<p>{{ line.price }} &nbsp; · &nbsp; {% if zh %}尺码{% else %}Size{% endif %} {{ line.size }}</p>
+<form method="post" action="{% url 'change-cart' line.id %}?{{ query }}" aria-label="{{ line.name }} {{ line.size }}">
+{% csrf_token %}
+<input type="hidden" name="size" value="{{ line.size }}">
+<span class="stepper">
+<button name="action" value="minus" aria-label="Decrease / 减少" {% if line.quantity == 1 %}disabled{% endif %}>−</button>
+<span>{{ line.quantity }}</span>
+<button name="action" value="plus" aria-label="Increase / 增加" {% if line.quantity >= limit %}disabled{% endif %}>+</button>
+</span>
+<button class="remove" name="action" value="remove">{% if zh %}移除{% else %}Remove{% endif %}</button>
+</form></div>
+</div>
+{% endfor %}
+</section>
+<aside>
+<h2>{% if zh %}商品小计{% else %}Subtotal{% endif %}</h2>
+<div class="row"><span>{% if zh %}共 {{ count }} 件{% else %}{{ count }} item{{ count|pluralize }}{% endif %}</span><strong>{{ yuan|yesno:"CNY,USD" }} {{ total }}</strong></div>
+<p>{% if zh %}模拟结账，不会实际扣款。{% else %}Demo checkout. No real charges.{% endif %}</p>
+<a class="cta paylink" href="{% url 'checkout' %}?{{ query }}">{% if zh %}结账{% else %}Checkout{% endif %} <span>→</span></a>
+</aside></div>
+{% else %}
+<p>{% if zh %}购物车是空的。{% else %}Your cart is empty.{% endif %}</p>
+<a class="cta" href="/?{{ query }}#collection">{% if zh %}浏览系列{% else %}Explore the collection{% endif %} <span>→</span></a>
+{% endif %}
+</div>
+{% endblock %}

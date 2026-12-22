@@ -1,0 +1,47 @@
+{% extends "store/base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<div class="wrap">
+{% if suffix %}<a href="/?{{ query }}{{ suffix }}#collection" class="back">← &nbsp; {% if zh %}返回结果{% else %}Back to results{% endif %}</a>
+{% else %}<a href="/?{{ query }}&amp;group={{ item.audience }}#collection" class="back">← &nbsp; {{ item.department }}</a>{% endif %}
+<section class="product">
+<img class="portrait" src="{{ item.photo }}" alt="{{ item.name }}">
+<div class="purchase">
+<small>{{ item.department }} &nbsp; / &nbsp; {{ item.label }}</small>
+<h1>{{ item.name }}</h1>
+<p class="price">{{ item.price }} &nbsp; <small>{{ yuan|yesno:"CNY,USD" }}</small></p>
+<form class="order" action="{% url 'change-cart' item.id %}?{{ query }}" method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="add">
+<fieldset>
+<legend>{% if zh %}选择尺码{% else %}Select size{% endif %}</legend>
+<div class="sizes">{% for size in sizes %}
+<label><input type="radio" name="size" value="{{ size }}" required><span>{{ size }}</span></label>
+{% endfor %}</div>
+</fieldset>
+<div class="quantity"><label for="qty">{% if zh %}数量{% else %}Quantity{% endif %}</label>
+<span class="stepper"><button type="button" id="down" aria-label="Decrease / 减少">−</button>
+<input id="qty" type="number" name="quantity" min="1" max="{{ limit }}" value="1" required>
+<button type="button" id="up" aria-label="Increase / 增加">+</button></span></div>
+<button class="cta" type="submit">{% if zh %}加入购物车{% else %}Add to cart{% endif %} <span>→</span></button>
+</form>
+{% if user.is_authenticated %}
+<form class="saveform" method="post" action="{% url 'save-product' item.id %}?{{ query }}">
+{% csrf_token %}<input type="hidden" name="source" value="detail">
+{% if saved %}
+<button class="savebtn" name="action" value="remove"><span aria-hidden="true">♥</span> {% if zh %}从心愿单移除{% else %}Remove from wishlist{% endif %}</button>
+{% else %}
+<button class="savebtn" name="action" value="save"><span aria-hidden="true">♡</span> {% if zh %}加入心愿单{% else %}Save to wishlist{% endif %}</button>
+{% endif %}
+</form>
+{% else %}
+<a class="savebtn" href="{% url 'login' %}?{{ query }}&amp;item={{ item.id }}"><span aria-hidden="true">♡</span> {% if zh %}登录后加入心愿单{% else %}Sign in to save{% endif %}</a>
+{% endif %}
+</div>
+</section>
+{% if related %}
+<h2 class="more">{% if zh %}你可能还喜欢{% else %}You may also like{% endif %}</h2>
+<div class="catalog related">{% for item in related %}{% include "store/card.html" %}{% endfor %}</div>
+{% endif %}
+</div>
+{% endblock %}

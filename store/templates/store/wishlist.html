@@ -1,0 +1,25 @@
+{% extends "store/base.html" %}
+{% block title %}{% if zh %}心愿单{% else %}Wishlist{% endif %}{% endblock %}
+{% block content %}
+<section class="wrap basket">
+<a href="/?{{ query }}#collection" class="back">← &nbsp; {% if zh %}继续购物{% else %}Continue shopping{% endif %}</a>
+<div class="listbar"><h1>{% if zh %}我的心愿单{% else %}Your wishlist{% endif %}</h1><span>{{ user.username }}</span></div>
+{% if products %}
+<div class="catalog">
+{% for item in products %}
+<div class="favorite">
+{% include "store/card.html" %}
+<form method="post" action="{% url 'save-product' item.id %}?{{ query }}">
+{% csrf_token %}
+<button name="action" value="remove" class="remove">{% if zh %}移除{% else %}Remove{% endif %}</button>
+<a href="{% url 'detail' item.id %}?{{ query }}">{% if zh %}选择尺码{% else %}Select size{% endif %} →</a>
+</form>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p>{% if zh %}心愿单还是空的。打开喜欢的商品，点击“加入心愿单”。{% else %}Your wishlist is empty. Open a product and choose “Save to wishlist” to keep it here.{% endif %}</p>
+<a class="cta" href="/?{{ query }}#collection">{% if zh %}浏览系列{% else %}Explore the collection{% endif %}<span>→</span></a>
+{% endif %}
+</section>
+{% endblock %}
