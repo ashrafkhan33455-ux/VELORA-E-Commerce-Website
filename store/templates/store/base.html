@@ -48,6 +48,7 @@
 </div>
 </header>
 <main>
+<p class="notice" role="note">{% if zh %}作品演示：请仅使用测试账号和虚拟信息。不会收取真实付款，测试数据可能重置。{% else %}Portfolio demo: use test accounts and fictional details only. No real payments are collected, and demo data may reset.{% endif %}</p>
 {% for message in messages %}{% if message.extra_tags == "bag" %}<p class="notice" role="status">{{ message }}</p>{% endif %}{% endfor %}
 {% block content %}{% endblock %}
 </main>
