@@ -1,6 +1,8 @@
 # VELORA — Full-Stack E-Commerce Website
 
-VELORA is a bilingual fashion e-commerce web application built with Python, Django, SQLite, HTML, CSS and JavaScript. It demonstrates a full-stack shopping experience, from product discovery and customer accounts to checkout and order management. The source code can be downloaded and run locally for educational demonstrations, portfolio review and further development.
+**[Open the live VELORA website](https://velora-fashion.onrender.com/)**
+
+VELORA is a bilingual fashion e-commerce web application built with Python, Django, SQLite, HTML, CSS and JavaScript. It demonstrates a full-stack shopping experience, from product discovery and customer accounts to checkout and order management. The application is deployed on Render and can also be run locally for portfolio review, learning and further development.
 
 ![VELORA winter storefront](docs/home.jpg)
 
@@ -9,7 +11,7 @@ VELORA is a bilingual fashion e-commerce web application built with Python, Djan
 - Responsive fashion storefront with eight preloaded sample products and four collections.
 - English and Simplified Chinese interface with independently configured USD and CNY prices.
 - Search, collection and department filters, sorting, product details and rule-based recommendations.
-- Customer registration, login, logout and persistent wishlists.
+- Customer registration, login, logout and account-based wishlists.
 - Session-based shopping cart with size and quantity selection.
 - Simulated checkout with approval and decline outcomes, customer order history and delivery tracking.
 - Django administration for catalog and order management.
@@ -21,9 +23,16 @@ VELORA is a bilingual fashion e-commerce web application built with Python, Djan
 | --- | --- |
 | Frontend | HTML, CSS, JavaScript, Django templates |
 | Backend | Python, Django |
-| Database | SQLite and Django ORM |
+| Database | SQLite, Django ORM; optional PostgreSQL configuration for hosting |
 | Authentication | Django authentication and session middleware |
 | Testing | Django test framework (16 test cases supplied) |
+| Deployment | Render, Gunicorn and WhiteNoise |
+
+## Online demonstration and deployment
+
+[Browse the live storefront](https://velora-fashion.onrender.com/). Use a fictional test account to explore the catalog, shopping cart, wishlist and simulated checkout. The free hosting service can take a moment to wake up, and the demo database can reset after a restart or redeployment. Do not enter personal or real payment details.
+
+The hosted site runs from the `render-demo` branch using a separate Django settings module, HTTPS-aware settings, environment-based secrets and WhiteNoise for static assets. The original local configuration remains available. See [deployment instructions](DEPLOYMENT.md) for setup and limitations.
 
 ## Run locally on Windows
 
@@ -80,11 +89,13 @@ store/            Application logic, models, admin and tests
   static/         Stylesheets, JavaScript and sample images
 docs/             Storefront screenshot and testing guide
 manage.py         Django management entry point
-requirements.txt  Python dependencies
+requirements.txt  Local Python dependencies
+requirements-render.txt  Additional hosting dependencies
+DEPLOYMENT.md     Render setup and demo limitations
 ```
 
 ## Tests and scope
 
 See [Testing](docs/testing.md) for verification commands and a manual checklist. Sample image sources appear in [CREDITS.txt](CREDITS.txt) and [EDITORIAL.txt](EDITORIAL.txt).
 
-This local demo has debug mode enabled. Checkout simulates payment outcomes and offers two example destinations. It never collects real card details or charges money. Staff update delivery status manually. There is no live carrier integration or stock reservation. Keep this development server local.
+The local development configuration enables debug mode; the hosted configuration disables it. Checkout simulates payment outcomes and offers two example destinations. It never collects real card details or charges money. Staff update delivery status manually. There is no live carrier integration or stock reservation. The hosted demo uses temporary SQLite storage; a persistent database, external media storage, further security testing and a real payment integration would be needed for commercial use. Keep the development server local.
