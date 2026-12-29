@@ -1,6 +1,6 @@
 # VELORA — Full-Stack E-Commerce Website
 
-**[Open the live VELORA website](https://velora-fashion.onrender.com/)**
+**[Open the live VELORA website](https://velora-fashion.onrender.com/)** · [View the launch poster (PDF)](docs/VELORA-Launch-Poster.pdf)
 
 VELORA is a bilingual fashion e-commerce web application built with Python, Django, SQLite, HTML, CSS and JavaScript. It demonstrates a full-stack shopping experience, from product discovery and customer accounts to checkout and order management. The application is deployed on Render and can also be run locally for portfolio review, learning and further development.
 
@@ -87,7 +87,7 @@ store/            Application logic, models, admin and tests
   migrations/     Database schema and sample catalog
   templates/      Storefront and account pages
   static/         Stylesheets, JavaScript and sample images
-docs/             Storefront screenshot and testing guide
+docs/             Storefront screenshot, launch poster and testing guide
 manage.py         Django management entry point
 requirements.txt  Local Python dependencies
 requirements-render.txt  Additional hosting dependencies
